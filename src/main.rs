@@ -7,21 +7,8 @@ fn middle(s: &str) -> String {
     let lines = s.lines().collect::<Vec<&str>>();
     lines[1..lines.len() - 2].join("\n")
 }
-// fn foo(src: &str) -> (String, String) {
-//     let parse = SourceFile::parse(src, Edition::Edition2024);
-//     let tree = parse.tree();
-//     for node in tree.syntax().descendants_with_tokens() {
-//         if !node.to_string().trim().starts_with("*configuration == music::BeatConfiguration::Dismiss") {
-//             continue;
-//         }
-//         let p = node.parent().unwrap();
-//         let file = syn::parse_file(&format!("fn main() {{ {} }}", p.to_string())).unwrap();
-//         let output = prettyplease::unparse(&file);
-//         return (p.to_string(), middle(&output))
-//     }
-//     unimplemented!()
-// }
-fn buz(src: &str) -> String {
+
+fn format(src: &str) -> String {
     let parse = SourceFile::parse(src, Edition::Edition2024);
     let tree = parse.tree();
     for node in tree.syntax().descendants_with_tokens() {
@@ -42,60 +29,11 @@ fn buz(src: &str) -> String {
     }
     unimplemented!()
 }
-// fn bar(src: &str, replace: &str) -> String {
-//     let parse = SourceFile::parse(src, Edition::Edition2024);
-//     let tree = parse.tree();
-//     for node in tree.syntax().descendants_with_tokens() {
-//         if !node.to_string().trim().starts_with("*configuration == music::BeatConfiguration::Dismiss") {
-//             continue;
-//         }
-
-//         let new_node = ast::SourceFile::parse(replace, Edition::Edition2024).tree().syntax().first_child().unwrap();
-
-//         let p = node.parent().unwrap().clone();
-
-//         let r = p.syntax_element().text_range();
-//         let mut ret = String::new();
-//         ret.push_str(&src[..r.start().into()]);
-//         ret.push_str(replace);
-//         ret.push_str(&src[r.end().into()..]);
-//         return ret;
-//     }
-//     unimplemented!()
-// }
-// fn find_code_and_replacement(src: &str) -> (String, String) {
-//     let parse = SourceFile::parse(src, Edition::Edition2024);
-//     let tree = parse.tree();
-//     for node in tree.syntax().descendants_with_tokens() {
-//         if !node.to_string().trim().starts_with("*configuration == music::BeatConfiguration::Dismiss") {
-//             continue;
-//         }
-//         let p = node.parent().unwrap();
-
-//         let file = syn::parse_file(&format!("fn main() {{ {} }}", p.to_string())).unwrap();
-
-//         let output = prettyplease::unparse(&file);
-//         return (p.to_string(), middle(&output))
-//     }
-//     unimplemented!()
-// }
-
 fn main() {
-    // let mut f = File::create(std::env::args().next().unwrap()).unwrap();
-    // let mut code = Vec::new();
-    // f.read_to_end(&mut code).unwrap();
-
     let mut buffer = String::new();
     io::stdin().read_to_string(&mut buffer).unwrap();
 
-    // let (code, new_code) = find_code_and_replacement(&buffer);
-
-    // println!("code {code}\nnew code {new_code}");
-
-    // let parse = SourceFile::parse(&buffer, Edition::Edition2024);
-    // let tree = parse.tree();
-    // let (code, new_code) = foo(&buffer);
-    let r = buz(&buffer);
+    let r = format(&buffer);
     println!("{r}");
     // let file = syn::parse_file(&r).unwrap();
     // println!("{}", prettyplease::unparse(&file));
@@ -172,4 +110,3 @@ fn main() {
     //     }
     // }
 }
-
